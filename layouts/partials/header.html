@@ -131,7 +131,6 @@
             display: flex; 
             gap: 25px; 
         }
-
         nav a { 
             text-decoration: none; 
             color: var(--gorska-zielen); 
@@ -145,7 +144,24 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* AKTYWNA: Musi być nieprzezroczysta i podkreślona (zawsze) */
+        /* START / HOME: Zawsze soczysta zieleń (100% widoczności), kreska tylko gdy aktywny */
+        nav a.home-button {
+            opacity: 1 !important;
+        }
+
+        /* AKTYWNA: Soczysta zieleń i podkreślenie (zawsze) */
+        nav a.active-link {
+            opacity: 1 !important;
+            border-bottom: 3px solid var(--gorska-zielen) !important;
+        }
+
+        /* HOVER: Soczysta zieleń i podkreślenie TYLKO na komputerach (z myszką) */
+        @media (hover: hover) {
+            nav a:hover {
+                opacity: 1;
+                border-bottom: 3px solid var(--gorska-zielen);
+            }
+        }
 
         /* --- TREŚĆ I UI --- */
         .values-header { border-left: 3px solid var(--gorska-zielen); padding-left: 20px; margin: 20px 0 40px 15px; }
@@ -155,21 +171,21 @@
             display: flex !important; 
             align-items: flex-start !important; 
             margin-bottom: 25px !important;
-            word-break: keep-all !important; /* Kluczowe: zakaz łamania słów */
+            word-break: keep-all !important;
             white-space: normal !important;
         }
         .pub-number { color: var(--gray-ref); min-width: 45px; font-weight: bold; flex-shrink: 0; margin-right: 5px; }
         .my-name { border-bottom: 1px solid var(--text-color); font-weight: normal; }
         .pub-link, .markdown-body a { 
             display: inline-block !important;
-            color: var(--gorska-zielen) !important; /* Zawsze Twoja zieleń */
-            text-decoration: none !important;      /* Brak podkreślenia na start */
+            color: var(--gorska-zielen) !important;
+            text-decoration: none !important;
             transition: opacity 0.2s;
         }
         .pub-link:hover, .markdown-body a:hover { 
-            text-decoration: underline !important; /* Podkreślenie przy najechaniu */
-            opacity: 0.8; /* Lekkie przygaśnięcie zieleni (możesz zmienić na 0.7 lub 0.8) */
-            color: var(--gorska-zielen) !important; /* Wymuszenie zachowania zieleni */
+            text-decoration: underline !important;
+            opacity: 0.8;
+            color: var(--gorska-zielen) !important;
         }
         .authors { margin-bottom: 4px; color: var(--text-color); }
         .control-group { display: flex; align-items: center; gap: 8px; }
@@ -225,31 +241,20 @@
         <nav>
             <ul>
                 {{ $currentPage := . }}
+                {{ $homeURL := "/" | relLangURL }}
                 {{ range .Site.Menus.main }}
-                    {{/* Przygotowanie linków do porównania */}}
                     {{ $menuURL := .URL | relLangURL }}
                     {{ $currentURL := $currentPage.RelPermalink }}
             
-                    {{/* Sprawdzamy czy to START/HOME */}}
-                    {{ $isHomeURL := eq .URL "/" }}
-            
-                    {{/* Logika aktywności (Podkreślenie + Nieprzezroczystość) */}}
-                    {{ $isActive := false }}
-                    {{ if $isHomeURL }}
-                        {{ if $currentPage.IsHome }}{{ $isActive = true }}{{ end }}
-                    {{ else }}
-                        {{ if eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $currentURL) }}
-                            {{ $isActive = true }}
-                        {{ end }}
-                    {{ end }}
-
-                    <li>
-                        <a href="{{ .URL | relLangURL }}" 
-                           class="{{ if $isActive }}active-link{{ end }} {{ if $isHomeURL }}home-button{{ end }}">
-                            {{ .Name }}
-                        </a>
-                    </li>
+                    {{/* Sprawdzamy czy to START lub HOME w aktualnym języku */}}
+{{ $isHomeURL := eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $homeURL) }}
+                {{/* Logika aktywności (Podkreślenie + Soczysta zieleń) */}}
+                {{ $isActive := false }}
+                {{ if $isHomeURL }}
+                {{ if $currentPage.IsHome }}{{ $isActive = true }}{{ end }}
+                {{ else }}
+                {{ if eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $currentURL) }}
+                {{ $isActive = true }}
                 {{ end }}
-            </ul>
-        </nav>
-    </header>
+                {{ end }}
+                {{ end }}
