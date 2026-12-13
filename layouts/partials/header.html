@@ -247,14 +247,25 @@
                     {{ $currentURL := $currentPage.RelPermalink }}
             
                     {{/* Sprawdzamy czy to START lub HOME w aktualnym języku */}}
-{{ $isHomeURL := eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $homeURL) }}
-                {{/* Logika aktywności (Podkreślenie + Soczysta zieleń) */}}
-                {{ $isActive := false }}
-                {{ if $isHomeURL }}
-                {{ if $currentPage.IsHome }}{{ $isActive = true }}{{ end }}
-                {{ else }}
-                {{ if eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $currentURL) }}
-                {{ $isActive = true }}
+                    {{ $isHomeURL := eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $homeURL) }}
+            
+                    {{/* Logika aktywności (Podkreślenie + Soczysta zieleń) */}}
+                    {{ $isActive := false }}
+                    {{ if $isHomeURL }}
+                        {{ if $currentPage.IsHome }}{{ $isActive = true }}{{ end }}
+                    {{ else }}
+                        {{ if eq (strings.TrimRight "/" $menuURL) (strings.TrimRight "/" $currentURL) }}
+                            {{ $isActive = true }}
+                        {{ end }}
+                    {{ end }}
+
+                    <li>
+                        <a href="{{ $menuURL }}" 
+                           class="{{ if $isActive }}active-link{{ end }} {{ if $isHomeURL }}home-button{{ end }}">
+                            {{ .Name }}
+                        </a>
+                    </li>
                 {{ end }}
-                {{ end }}
-                {{ end }}
+            </ul>
+        </nav>
+    </header>
