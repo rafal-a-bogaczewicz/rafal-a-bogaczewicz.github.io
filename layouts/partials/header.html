@@ -131,6 +131,7 @@
             display: flex; 
             gap: 25px; 
         }
+
         nav a { 
             text-decoration: none; 
             color: var(--gorska-zielen); 
@@ -141,24 +142,10 @@
             border-bottom: 3px solid transparent;
             padding-bottom: 3px;
             opacity: 0.6; /* Domyślnie przygaszone */
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* AKTYWNA: Musi być nieprzezroczysta i podkreślona (zawsze) */
-        nav a.active-link {
-            opacity: 1 !important;
-            border-bottom: 3px solid var(--gorska-zielen) !important;
-        }
-
-        /* HOME: Zawsze 100% widoczności, ale kreska tylko gdy aktywny */
-        nav a.home-button {
-            opacity: 1 !important;
-        }
-
-        /* HOVER: Pokazuje linię i jasność przy najechaniu */
-        nav a:hover {
-            opacity: 1;
-            border-bottom: 3px solid var(--gorska-zielen);
-        }
 
         /* --- TREŚĆ I UI --- */
         .values-header { border-left: 3px solid var(--gorska-zielen); padding-left: 20px; margin: 20px 0 40px 15px; }
